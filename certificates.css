@@ -1,0 +1,209 @@
+/* Certificates page: add this file next to style.css (it only adds styles, it changes nothing else) */
+#certificates {
+  min-height: 100vh
+}
+
+#certificates h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  margin: 0
+}
+
+.cert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem
+}
+
+/* small Cisco badges, stacked on the right (not certificates) */
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  flex: none
+}
+
+.badges {
+  gap: .5rem
+}
+
+.bdg {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 10px
+}
+
+.bdg img {
+  display: block;
+  width: 3.4rem;
+  height: 3.4rem;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1)
+}
+
+.bdg:hover img {
+  transform: scale(1.1)
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, .82);
+  cursor: zoom-out
+}
+
+.zoom[hidden] {
+  display: none
+}
+
+.zoom img {
+  width: min(80vmin, 30rem);
+  height: auto;
+  animation: zoomIn .35s cubic-bezier(.2, .7, .2, 1)
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(.85)
+  }
+}
+
+.creds-link {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color .25s
+}
+
+.creds-link:hover {
+  color: var(--accent)
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 1.1rem;
+  padding: 2rem 0 .5rem
+}
+
+/* cards reuse the gallery look (.item .shot .meta .badge .link) */
+.cert .shot {
+  aspect-ratio: 16/10;
+  background: #111;
+  text-decoration: none
+}
+
+.cert .shot img {
+  object-fit: contain;
+  object-position: center
+}
+
+.cert:hover .shot img {
+  transform: scale(1.03)
+}
+
+.cert .ph {
+  padding: 1rem;
+  line-height: 1.4;
+  font-size: .78rem
+}
+
+.cert .ph b {
+  display: block;
+  font: 400 1.8rem/1 var(--serif);
+  color: #777;
+  margin-bottom: .2rem
+}
+
+.cert .meta {
+  padding: .9rem 1rem 1.1rem;
+  gap: .55rem
+}
+
+.cert .meta h3 {
+  font-size: 1.2rem;
+  line-height: 1.2
+}
+
+.cert .badge {
+  font-size: .7rem;
+  padding: .1rem .6rem
+}
+
+.cert .link {
+  font-size: .85rem
+}
+
+.cert dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .15rem .8rem;
+  font-size: .85rem
+}
+
+.cert dt {
+  color: var(--mute)
+}
+
+.cert dd {
+  margin: 0;
+  color: var(--ink)
+}
+
+.todo {
+  color: #d9a441;
+  font-style: italic
+}
+
+.cert {
+  animation: certIn .7s cubic-bezier(.2, .7, .2, 1) backwards
+}
+
+.cert:nth-child(2) {
+  animation-delay: .08s
+}
+
+.cert:nth-child(3) {
+  animation-delay: .16s
+}
+
+.cert:nth-child(4) {
+  animation-delay: .24s
+}
+
+@keyframes certIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px)
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .cert,
+  .zoom img {
+    animation: none
+  }
+}
+
+@media (max-width:860px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: .8rem
+  }
+
+  .bdg img {
+    width: 2.8rem;
+    height: 2.8rem
+  }
+}
