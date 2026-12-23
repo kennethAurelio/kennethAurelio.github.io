@@ -34,30 +34,44 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#background">Background</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#projects">Projects</a></li>
       </ul>
     </nav>
 
     <main>
       <!-- HOME -->
       <section id="home">
-        <div>
-          <h1 class="in">Welcome to my Personal Portfolio</h1>
-          <span class="tag in d1"
-            >Kenneth Aurelio / Computer Science Student</span
-          >
-        </div>
-        <div class="blob in d2">
-          <img
-            src="images/web_profile.jpg"
-            alt="Portrait of Kenneth Aurelio"
-            onerror="this.remove()"
-          />
-        </div>
-        <div class="cta in d3">
-          <svg class="arrow"><use href="#arr" /></svg
-          ><a href="#contact">Work with me today</a>
+        <!-- PROFILE CARD (stays on the side) -->
+        <aside class="profile in">
+          <div class="avatar">
+            <img src="images/web_profile.jpg" alt="Portrait of Kenneth Aurelio" onerror="this.remove()" />
+          </div>
+          <div class="pname">Kenneth Aurelio</div>
+          <span class="role">Computer Science Student</span>
+          <hr />
+          <ul class="pinfo">
+            <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5Zm2.500 1.800L12 12.600l7.500-5.800H4.500Z"/></svg></span><div><small>Email</small><a href="mailto:kennethaurelio24@gmail.com">kennethaurelio24@gmail.com</a></div></li>
+            <!-- EDIT YOUR ADDRESS BELOW -->
+            <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z"/></svg></span><div><small>Address</small><span class="v">Marilao, Bulacan, Philippines</span></div></li>
+          </ul>
+          <div class="socials">
+            <button type="button" class="soc" data-tip="Discord: yami.8007 (click to copy)" aria-label="Discord: yami.8007, click to copy"
+              onclick="navigator.clipboard&&navigator.clipboard.writeText('yami.8007');this.dataset.tip='Copied yami.8007!'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-6.4 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.200-.7-9.700-3.800-13.600ZM8.500 15.300c-1.200 0-2.100-1.100-2.100-2.400s.9-2.400 2.100-2.400 2.100 1.100 2.100 2.400-.9 2.400-2.100 2.400Zm7 0c-1.200 0-2.100-1.100-2.100-2.400s.9-2.400 2.100-2.400 2.100 1.100 2.100 2.400-.9 2.400-2.100 2.400Z"/></svg></button>
+            <a class="soc" href="https://github.com/kennethAurelio" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.500 11.500 0 0 0-3.600 22.400c.6.100.8-.2.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .4.200.7.800.6A11.500 11.500 0 0 0 12 .5Z"/></svg></a>
+          </div>
+        </aside>
+
+        <!-- MAIN PANEL -->
+        <div class="home-main in d1">
+          <h1>Welcome to my Personal Portfolio</h1>
+          <span class="bar"></span>
+          <p class="lead2">I turn complex logic into structured, reliable, and maintainable software.</p>
+          <div class="facts">
+            <span>Backend Developer</span><span>C++</span><span>Java</span><span>MySQL</span><span>Database</span>
+          </div>
+          <div class="cta">
+            <svg class="arrow"><use href="#arr" /></svg><a href="mailto:kennethaurelio24@gmail.com?subject=Let%27s%20collaborate&amp;body=Hi%20Kenneth%2C%0A%0A">Work with me today</a>
+          </div>
         </div>
       </section>
 
@@ -133,9 +147,9 @@
         </div>
       </section>
 
-      <!-- GALLERY -->
-      <section id="gallery">
-        <h2 class="in">Gallery</h2>
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2 class="in">Projects</h2>
         <div class="projects">
           <!-- PROJECT 01: ARK -->
           <article class="proj in d1">
@@ -162,7 +176,7 @@
             <div class="frame">
               <div class="card purple">
                 <p>[code in progress]</p>
-                <div class="win"><div class="bar"><b></b><b></b><b></b></div><div class="pic"><span>Screenshot coming soon</span></div></div>
+                <div class="win"><div class="bar"><b></b><b></b><b></b></div><div class="pic"><span>Project coming soon</span></div></div>
               </div>
             </div>
           </article>
@@ -173,59 +187,13 @@
             <div class="frame">
               <div class="card blue">
                 <p>[code in progress]</p>
-                <div class="win"><div class="bar"><b></b><b></b><b></b></div><div class="pic"><span>Screenshot coming soon</span></div></div>
+                <div class="win"><div class="bar"><b></b><b></b><b></b></div><div class="pic"><span>Project coming soon</span></div></div>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- CONTACT -->
-      <section id="contact">
-        <h2 class="in">Contact</h2>
-        <div class="contact in d1">
-          <div class="c">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-6.4 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.200-.7-9.700-3.800-13.600ZM8.500 15.300c-1.200 0-2.100-1.100-2.100-2.400s.9-2.400 2.100-2.400 2.100 1.100 2.100 2.400-.9 2.400-2.100 2.400Zm7 0c-1.200 0-2.100-1.100-2.100-2.400s.9-2.400 2.100-2.400 2.100 1.100 2.100 2.400-.9 2.400-2.100 2.400Z"
-              />
-            </svg>
-            <b>Discord</b><span>yami.8007</span>
-          </div>
-          <div class="c">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M2 5h20v14H2V5Zm2.500 1.800L12 12.600l7.500-5.800H4.500Z"
-              />
-            </svg>
-            <b>Email</b
-            ><a href="mailto:kennethaurelio24@gmail.com"
-              >kennethaurelio24@gmail.com</a
-            >
-          </div>
-          <div class="c">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 .5a11.500 11.500 0 0 0-3.600 22.400c.6.100.8-.2.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .4.200.7.800.6A11.500 11.500 0 0 0 12 .5Z"
-              />
-            </svg>
-            <b>GitHub</b
-            ><a
-              href="https://github.com/kennethAurelio"
-              target="_blank"
-              rel="noopener"
-              >Kenneth Aurelio</a
-            >
-          </div>
-        </div>
-        <div class="cta end">
-          <svg class="arrow"><use href="#arr" /></svg
-          ><a
-            href="mailto:kennethaurelio24@gmail.com?subject=Let%27s%20collaborate&amp;body=Hi%20Kenneth%2C%0A%0A"
-            >Let’s collaborate</a
-          >
-        </div>
-      </section>
     </main>
 
     <footer>
