@@ -346,11 +346,105 @@ h3 {
   margin-top: 2rem;
 }
 
-.home-main .cta {
-  position: static;
+.home-foot {
   margin-top: auto;
   padding-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.home-main .cta {
+  position: static;
   justify-content: flex-end;
+}
+
+/* folder link to the blogs page */
+.folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.folder>svg {
+  width: 4rem;
+  height: 3.5rem;
+  overflow: visible;
+}
+
+.folder .back {
+  fill: #151515;
+  stroke: var(--mute);
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+
+.folder .paper {
+  fill: var(--accent);
+  opacity: 0.9;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folder .lid {
+  fill: #1c1c1c;
+  stroke: var(--mute);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), stroke 0.3s;
+}
+
+.folder:hover .back,
+.folder:focus-visible .back,
+.folder:hover .lid,
+.folder:focus-visible .lid {
+  stroke: var(--accent);
+}
+
+.folder:hover .lid,
+.folder:focus-visible .lid {
+  transform: skewX(-12deg) scaleY(0.9);
+}
+
+.folder:hover .paper,
+.folder:focus-visible .paper {
+  transform: translateY(-9px);
+}
+
+.folder .fl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 500 0.78rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folder .fl .arrow {
+  width: 1rem;
+  height: 1rem;
+}
+
+.folder:hover .fl,
+.folder:focus-visible .fl {
+  opacity: 1;
+  transform: none;
+}
+
+/* touch screens have no hover, so keep the label visible */
+@media (hover: none) {
+  .folder .fl {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .cta {
@@ -471,6 +565,189 @@ h3 {
 
 .creds a:hover {
   color: var(--accent);
+}
+
+/* education cards (inside About) */
+.edu-h {
+  display: block;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 1.4rem;
+  font: 400 clamp(1.8rem, 3vw, 2.4rem)/1.1 var(--serif);
+}
+
+.edu-h span {
+  color: var(--accent);
+  margin-right: 0.4rem;
+}
+
+.edu {
+  display: grid;
+  gap: 1rem;
+}
+
+.edu-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.1rem;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.3rem 1.5rem;
+  transition: border-color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.edu-card:hover {
+  border-color: #4a4a4a;
+  transform: translateY(-2px);
+}
+
+.edu-card .ic {
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: #151515;
+  border: 1px solid var(--line);
+  color: var(--accent);
+}
+
+.edu-card .ic svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+.edu-t h4 {
+  margin: 0;
+  font: 400 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--serif);
+}
+
+.edu-t p {
+  margin: 0.25rem 0 0;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.edu-card .date {
+  font: 500 0.75rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .edu-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .edu-card .date {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* education + experience rows */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: clamp(9rem, 18vw, 15rem) 1fr;
+  gap: 0.6rem 2rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  transition: border-color 0.3s;
+}
+
+.row:hover {
+  border-bottom-color: #555;
+}
+
+.row .k {
+  font: 500 0.78rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+  transition: color 0.3s;
+}
+
+.row:hover .k {
+  color: var(--ink);
+}
+
+.row h3 {
+  display: block;
+  margin: 0;
+  font: 400 clamp(1.6rem, 2.8vw, 2.4rem)/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.row p {
+  margin: 0.6rem 0 0;
+  color: #b9b9b5;
+  max-width: 62ch;
+}
+
+.row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  color: var(--ink);
+}
+
+.row a:hover {
+  color: var(--accent);
+}
+
+.row a .arrow {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.motto {
+  font-style: italic;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  max-width: none !important;
+  color: var(--ink) !important;
+}
+
+/* skills */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.5rem 1.15rem;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--panel);
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.skill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.skills+p {
+  margin-top: 1.2rem;
 }
 
 /* gallery */
@@ -605,7 +882,7 @@ h3 {
   font-size: 0.78rem;
 }
 
-/* project cards (gallery) */
+/* project cards */
 .projects {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -757,18 +1034,27 @@ h3 {
   display: inline-flex;
   gap: .5rem;
   align-items: center;
-  font-size: .95rem;
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px
+  font: 500 .72rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .5rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: #c9c9c5;
+  text-decoration: none;
+  transition: color .25s, border-color .25s, transform .25s
+}
+
+.proj .link .gh {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor
 }
 
 .proj .link:hover {
-  color: var(--accent)
-}
-
-.proj .link .arrow {
-  width: 1.1rem;
-  height: 1.1rem
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px)
 }
 
 .card.purple {
@@ -969,6 +1255,10 @@ footer {
   .cta {
     position: static;
     margin-top: 3rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
   }
 
   .contact {
