@@ -148,8 +148,7 @@ h3 {
 }
 
 .profile {
-  position: sticky;
-  top: 6rem;
+  position: static;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 1.6rem;
@@ -323,7 +322,7 @@ h3 {
 }
 
 .home-main h1 {
-  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
 }
 
 .home-main .bar {
@@ -332,7 +331,7 @@ h3 {
   height: 4px;
   border-radius: 4px;
   background: var(--accent);
-  margin: 1.6rem 0 1.8rem;
+  margin: 1.1rem 0 1.3rem;
 }
 
 .home-main .lead2 {
@@ -342,8 +341,20 @@ h3 {
   color: #d3d3cf;
 }
 
+.home-bio {
+  margin-top: 1.6rem;
+}
+
+.home-bio p {
+  margin: 0 0 1rem;
+  max-width: 64ch;
+  color: #cfcfcb;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
 .home-main .facts {
-  margin-top: 2rem;
+  margin-top: 1.2rem;
 }
 
 .home-foot {
@@ -718,7 +729,7 @@ h3 {
 
 .motto {
   font-style: italic;
-  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
   max-width: none !important;
   color: var(--ink) !important;
 }
