@@ -35,7 +35,7 @@
   <main>
     <!-- HOME -->
     <section id="home">
-      <!-- PROFILE CARD -->
+      <!-- PROFILE CARD (stays on the side) -->
       <aside class="profile in">
         <div class="avatar">
           <img src="images/web_profile.jpg" alt="Portrait of Kenneth Aurelio" onerror="this.remove()" />
@@ -77,7 +77,6 @@
       <div class="home-main in d1">
         <h1>Welcome to my Personal Portfolio</h1>
         <span class="bar"></span>
-        <p class="lead2 motto">make it work, make it yours.</p>
         <div class="home-bio">
           <p>I’m Kenneth Aurelio, a Computer Science student focused on backend development, software engineering, and
             database management.</p>
@@ -118,23 +117,47 @@
     <section id="about">
       <h2 class="in">About</h2>
       <div class="about">
-        <p class="lead in">
-          I turn complex logic into structured, reliable, and maintainable software.
-        </p>
+        <!-- GITHUB CONTRIBUTIONS -->
+        <div class="gh-card in" id="ghCard">
+          <div class="gh-head">
+            <span class="gh-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              GitHub contributions
+            </span>
+            <a class="gh-total" href="https://github.com/kennethAurelio" target="_blank" rel="noopener"><b
+                id="ghTotal">–</b> · past year</a>
+          </div>
+          <div class="gh-scroll" id="ghScroll">
+            <div class="gh-inner">
+              <div class="gh-months" id="ghMonths" aria-hidden="true"></div>
+              <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub contribution graph for the past year">
+              </div>
+            </div>
+          </div>
+          <div class="gh-foot">
+            <span class="gh-note" id="ghNote"></span>
+            <span class="gh-legend" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i
+                class="l3"></i><i class="l4"></i> More</span>
+          </div>
+        </div>
         <div class="in d1">
           <!-- BIO -->
           <p>
-            I’m Kenneth Aurelio, a developer focused on backend development, software engineering,
-            and database technologies.
+            I’ve always been drawn to how things work under the hood. I like breaking down messy
+            problems, mapping out clean logic, and turning ideas into systems that run reliably.
           </p>
           <p>
-            I enjoy building software solutions, designing application logic, and solving problems
-            through programming. My technical background includes C++, Java, and SQL, with an emphasis
-            on object-oriented programming, system development, and logical problem-solving.
+            Outside of coursework and coding, I spend time tinkering with microcontrollers and spare
+            hardware, learning by building things from scratch. When I step away from the screen, I’m
+            usually out catching real bugs in nature with my camera.
           </p>
-          <p>
-            My goal is to create efficient, reliable, and maintainable software while continuously
-            growing my knowledge and capabilities in software development.
+          <p class="about-motto">
+            I live by a simple motto: make it work, make it yours.
           </p>
         </div>
       </div>
@@ -171,7 +194,8 @@
         <li class="row">
           <span class="k">Languages</span>
           <div>
-            <div class="skills"><span class="skill">C++</span><span class="skill">Java</span></div>
+            <div class="skills"><span class="skill">C++</span><span class="skill">Java</span><span
+                class="skill">C#</span></div>
             <p>Developed programs and projects applying object-oriented programming, algorithmic thinking, and
               structured problem-solving, with a focus on application logic, class structures, and software
               implementation.</p>
@@ -188,13 +212,14 @@
           <span class="k">Focus</span>
           <div>
             <div class="skills"><span class="skill">Backend development</span><span class="skill">Object-oriented
-                programming</span><span class="skill">Software engineering</span></div>
+                programming</span><span class="skill">Problem-solving</span><span class="skill">Software
+                engineering</span></div>
           </div>
         </li>
         <li class="row">
           <span class="k">Tools</span>
           <div>
-            <div class="skills"><span class="skill">Git &amp; GitHub</span>
+            <div class="skills"><span class="skill">Git &amp; GitHub</span><span class="skill">Windows Forms</span>
             </div>
           </div>
         </li>
@@ -214,7 +239,7 @@
     <section id="projects">
       <h2 class="in">Projects</h2>
       <div class="projects">
-        <!-- PROJECT 01: ARK -->
+        <!-- PROJECT 01 -->
         <article class="proj in d1">
           <div class="proj-label"><span>01</span><i></i><span>Desktop app</span></div>
           <h3>ARK: Archive &amp; Resource Keeper</h3>
@@ -243,7 +268,7 @@
               </svg>View code</a>
           </div>
         </article>
-        <!-- PROJECT 02: in progress -->
+        <!-- PROJECT 02 -->
         <article class="proj soon in d2">
           <div class="proj-label"><span>02</span><i></i><span>In progress</span></div>
           <h3>Next project</h3>
@@ -257,7 +282,7 @@
             </div>
           </div>
         </article>
-        <!-- PROJECT 03: in progress -->
+        <!-- PROJECT 03 -->
         <article class="proj soon in d3">
           <div class="proj-label"><span>03</span><i></i><span>In progress</span></div>
           <h3>Next project</h3>
@@ -281,6 +306,78 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    // GitHub contribution graph (live from your public GitHub; change the username in the script below if needed)
+    (function () {
+      var USER = "kennethAurelio";
+      var grid = document.getElementById("ghGrid");
+      var months = document.getElementById("ghMonths");
+      var total = document.getElementById("ghTotal");
+      var note = document.getElementById("ghNote");
+      var scroll = document.getElementById("ghScroll");
+      if (!grid) return;
+      var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      function iso(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function level(c) { return c === 0 ? 0 : c < 3 ? 1 : c < 6 ? 2 : c < 10 ? 3 : 4; }
+      function build(days) {
+        var first = new Date(days[0].date + "T00:00:00");
+        var off = first.getDay();
+        var cols = Math.ceil((off + days.length) / 7);
+        var tpl = "repeat(" + cols + ",1fr)";
+        grid.style.gridTemplateColumns = tpl;
+        months.style.gridTemplateColumns = tpl;
+        grid.innerHTML = "";
+        months.innerHTML = "";
+        var i, frag = document.createDocumentFragment();
+        for (i = 0; i < off; i++) { var e = document.createElement("i"); e.className = "gh-c gap"; frag.appendChild(e); }
+        days.forEach(function (d) {
+          var c = document.createElement("i");
+          c.className = "gh-c l" + (d.level != null ? d.level : level(d.count));
+          c.title = d.real === false ? d.date : d.count + " contribution" + (d.count === 1 ? "" : "s") + " on " + d.date;
+          frag.appendChild(c);
+        });
+        grid.appendChild(frag);
+        var lastCol = -9;
+        for (var col = 0; col < cols; col++) {
+          var idx = Math.max(0, col * 7 - off);
+          if (idx >= days.length) break;
+          var dt = new Date(days[idx].date + "T00:00:00");
+          if (dt.getDate() <= 7 && col - lastCol >= 3) {
+            var s = document.createElement("span");
+            s.textContent = MON[dt.getMonth()];
+            s.style.gridColumn = col + 1 + " / span 3";
+            months.appendChild(s);
+            lastCol = col;
+          }
+        }
+        scroll.scrollLeft = scroll.scrollWidth;
+      }
+      // placeholder grid while loading (or if the data can't be loaded)
+      var today = new Date(), ph = [];
+      for (var n = 370; n >= 0; n--) {
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - n);
+        ph.push({ date: iso(d), count: 0, level: 0, real: false });
+      }
+      build(ph);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+      fetch("https://github-contributions-api.jogruber.de/v4/" + USER + "?y=last", ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          clearTimeout(timer);
+          var days = data.contributions.slice(-371);
+          build(days);
+          var sum = data.total && data.total.lastYear != null ? data.total.lastYear : days.reduce(function (a, d) { return a + d.count; }, 0);
+          total.textContent = sum.toLocaleString();
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          note.textContent = "Live data isn't available right now.";
+        });
+    })();
+  </script>
 </body>
 
 </html>

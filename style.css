@@ -342,7 +342,7 @@ h3 {
 }
 
 .home-bio {
-  margin-top: 1.6rem;
+  margin-top: 0.4rem;
 }
 
 .home-bio p {
@@ -525,6 +525,12 @@ h3 {
   color: var(--ink);
 }
 
+.about p.about-motto {
+  font-size: 0.9rem;
+  color: var(--mute);
+  margin-top: 1.6rem;
+}
+
 /* background */
 .cols {
   display: grid;
@@ -576,6 +582,149 @@ h3 {
 
 .creds a:hover {
   color: var(--accent);
+}
+
+/* github contributions card (About) */
+.gh-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+  padding: 1.3rem 1.4rem 1.2rem;
+  min-width: 0;
+  align-self: start;
+}
+
+.gh-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.gh-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.gh-title svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.gh-total {
+  font: 500 0.8rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.gh-total b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.gh-total:hover {
+  color: var(--ink);
+}
+
+.gh-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+  padding-bottom: 0.3rem;
+}
+
+.gh-inner {
+  min-width: 27rem;
+}
+
+.gh-months,
+.gh-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.gh-months {
+  height: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.gh-months span {
+  font: 500 0.68rem/1.2rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.gh-grid {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+}
+
+.gh-c,
+.gh-legend i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: #1a1a1a;
+}
+
+.gh-c.gap {
+  visibility: hidden;
+}
+
+.l1 {
+  background: #2a3150 !important;
+}
+
+.l2 {
+  background: #46568f !important;
+}
+
+.l3 {
+  background: #7488cf !important;
+}
+
+.l4 {
+  background: var(--accent) !important;
+}
+
+.gh-c.l0,
+.gh-legend i.l0 {
+  background: #1a1a1a !important;
+}
+
+.gh-c:not(.gap):hover {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.gh-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font: 500 0.7rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--mute);
+}
+
+.gh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.gh-legend i {
+  width: 0.7rem;
+  height: 0.7rem;
 }
 
 /* education cards (inside About) */
