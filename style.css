@@ -361,7 +361,7 @@ h3 {
   margin-top: auto;
   padding-top: 3rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: flex-end;
   gap: 1.5rem;
   flex-wrap: wrap;
@@ -374,6 +374,7 @@ h3 {
 
 /* folder link to the blogs page */
 .folder {
+  flex-direction: row-reverse;
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
@@ -435,7 +436,7 @@ h3 {
   text-transform: uppercase;
   color: var(--accent);
   opacity: 0;
-  transform: translateX(-8px);
+  transform: translateX(8px);
   transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 

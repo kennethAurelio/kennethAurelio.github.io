@@ -35,7 +35,7 @@
   <main>
     <!-- HOME -->
     <section id="home">
-      <!-- PROFILE CARD (stays on the side) -->
+      <!-- PROFILE CARD -->
       <aside class="profile in">
         <div class="avatar">
           <img src="images/web_profile.jpg" alt="Portrait of Kenneth Aurelio" onerror="this.remove()" />
@@ -47,7 +47,9 @@
           <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 5h20v14H2V5Zm2.500 1.800L12 12.600l7.500-5.800H4.500Z" />
               </svg></span>
-            <div><small>Email</small><a href="mailto:kennethaurelio24@gmail.com">kennethaurelio24@gmail.com</a></div>
+            <div><small>Email</small><a
+                href="mailto:kennethaurelio24@gmail.com?subject=Let%27s%20collaborate&amp;body=Hi%20Kenneth%2C%0A%0A">kennethaurelio24@gmail.com</a>
+            </div>
           </li>
           <!-- ADDRESS -->
           <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -92,23 +94,16 @@
           <span>Backend Developer</span><span>C++</span><span>Java</span><span>MySQL</span><span>Database</span>
         </div>
         <div class="home-foot">
-          <a class="folder" href="blog.html" aria-label="Open my blogs and photographs">
+          <a class="folder" href="snapshots.html" aria-label="Open my snapshots">
             <svg viewBox="0 0 64 56" aria-hidden="true">
               <path class="back" d="M4 10a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10Z" />
               <rect class="paper" x="10" y="16" width="44" height="26" rx="3" />
               <path class="lid" d="M4 24a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24Z" />
             </svg>
-            <span class="fl">Blogs <svg class="arrow">
+            <span class="fl">Snapshots <svg class="arrow">
                 <use href="#arr" />
               </svg></span>
           </a>
-          <div class="cta">
-            <svg class="arrow">
-              <use href="#arr" />
-            </svg><a
-              href="mailto:kennethaurelio24@gmail.com?subject=Let%27s%20collaborate&amp;body=Hi%20Kenneth%2C%0A%0A">Work
-              with me today</a>
-          </div>
         </div>
       </div>
     </section>
@@ -172,7 +167,7 @@
             <h4>Bachelor of Science in Computer Science</h4>
             <p>Pambayang Dalubhasaan ng Marilao</p>
           </div>
-          <span class="date">2025 – Current</span>
+          <span class="date">2025 – Present</span>
         </article>
         <article class="edu-card">
           <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -180,7 +175,7 @@
             </svg></span>
           <div class="edu-t">
             <h4>Senior High School Diploma</h4>
-            <p>Jesus Is Lord Colleges Inc</p>
+            <p>Jesus Is Lord Colleges Inc · TVL - ICT Strand</p>
           </div>
           <span class="date">2024</span>
         </article>
@@ -194,8 +189,7 @@
         <li class="row">
           <span class="k">Languages</span>
           <div>
-            <div class="skills"><span class="skill">C++</span><span class="skill">Java</span><span
-                class="skill">C#</span></div>
+            <div class="skills"><span class="skill">C++</span><span class="skill">Java</span></div>
             <p>Developed programs and projects applying object-oriented programming, algorithmic thinking, and
               structured problem-solving, with a focus on application logic, class structures, and software
               implementation.</p>
@@ -212,14 +206,13 @@
           <span class="k">Focus</span>
           <div>
             <div class="skills"><span class="skill">Backend development</span><span class="skill">Object-oriented
-                programming</span><span class="skill">Problem-solving</span><span class="skill">Software
-                engineering</span></div>
+                programming</span><span class="skill">Software engineering</span></div>
           </div>
         </li>
         <li class="row">
           <span class="k">Tools</span>
           <div>
-            <div class="skills"><span class="skill">Git &amp; GitHub</span><span class="skill">Windows Forms</span>
+            <div class="skills"><span class="skill">Git &amp; GitHub</span>
             </div>
           </div>
         </li>
@@ -258,8 +251,8 @@
           <div class="proj-foot">
             <ul class="tags">
               <li>C#</li>
-              <li>Windows Forms</li>
               <li>MySQL</li>
+              <li>Windows Forms</li>
             </ul>
             <a class="link" href="https://github.com/kennethAurelio/ARK-Library-Management-System" target="_blank"
               rel="noopener"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true">
@@ -306,78 +299,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script>
-    // GitHub contribution graph (live from your public GitHub; change the username in the script below if needed)
-    (function () {
-      var USER = "kennethAurelio";
-      var grid = document.getElementById("ghGrid");
-      var months = document.getElementById("ghMonths");
-      var total = document.getElementById("ghTotal");
-      var note = document.getElementById("ghNote");
-      var scroll = document.getElementById("ghScroll");
-      if (!grid) return;
-      var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      function iso(d) {
-        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-      }
-      function level(c) { return c === 0 ? 0 : c < 3 ? 1 : c < 6 ? 2 : c < 10 ? 3 : 4; }
-      function build(days) {
-        var first = new Date(days[0].date + "T00:00:00");
-        var off = first.getDay();
-        var cols = Math.ceil((off + days.length) / 7);
-        var tpl = "repeat(" + cols + ",1fr)";
-        grid.style.gridTemplateColumns = tpl;
-        months.style.gridTemplateColumns = tpl;
-        grid.innerHTML = "";
-        months.innerHTML = "";
-        var i, frag = document.createDocumentFragment();
-        for (i = 0; i < off; i++) { var e = document.createElement("i"); e.className = "gh-c gap"; frag.appendChild(e); }
-        days.forEach(function (d) {
-          var c = document.createElement("i");
-          c.className = "gh-c l" + (d.level != null ? d.level : level(d.count));
-          c.title = d.real === false ? d.date : d.count + " contribution" + (d.count === 1 ? "" : "s") + " on " + d.date;
-          frag.appendChild(c);
-        });
-        grid.appendChild(frag);
-        var lastCol = -9;
-        for (var col = 0; col < cols; col++) {
-          var idx = Math.max(0, col * 7 - off);
-          if (idx >= days.length) break;
-          var dt = new Date(days[idx].date + "T00:00:00");
-          if (dt.getDate() <= 7 && col - lastCol >= 3) {
-            var s = document.createElement("span");
-            s.textContent = MON[dt.getMonth()];
-            s.style.gridColumn = col + 1 + " / span 3";
-            months.appendChild(s);
-            lastCol = col;
-          }
-        }
-        scroll.scrollLeft = scroll.scrollWidth;
-      }
-      // placeholder grid while loading (or if the data can't be loaded)
-      var today = new Date(), ph = [];
-      for (var n = 370; n >= 0; n--) {
-        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - n);
-        ph.push({ date: iso(d), count: 0, level: 0, real: false });
-      }
-      build(ph);
-      var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
-      fetch("https://github-contributions-api.jogruber.de/v4/" + USER + "?y=last", ctl ? { signal: ctl.signal } : {})
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (data) {
-          clearTimeout(timer);
-          var days = data.contributions.slice(-371);
-          build(days);
-          var sum = data.total && data.total.lastYear != null ? data.total.lastYear : days.reduce(function (a, d) { return a + d.count; }, 0);
-          total.textContent = sum.toLocaleString();
-        })
-        .catch(function () {
-          clearTimeout(timer);
-          note.textContent = "Live data isn't available right now.";
-        });
-    })();
-  </script>
 </body>
 
 </html>

@@ -4,15 +4,15 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Blogs – Kenneth Aurelio</title>
-    <meta name="description" content="Photographs and little stories by Kenneth Aurelio." />
+    <title>Snapshots – Kenneth Aurelio</title>
+    <meta name="description" content="Snapshots and photographs by Kenneth Aurelio." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="blog.css" />
+    <link rel="stylesheet" href="snapshots.css" />
 </head>
 
 <body>
@@ -30,35 +30,43 @@
     </nav>
 
     <main>
-        <section id="blog">
-            <h1 class="in">Blogs</h1>
-            <p class="blog-sub in d1">Photographs and little stories from outside the code.</p>
+        <section id="snapshots">
+            <h1 class="in">Snapshots</h1>
+            <p class="blog-sub in d1">Photographs from outside the code.</p>
 
             <!-- To add another group, copy this whole block and change the title. -->
             <div class="group in d1">
                 <h2 class="group-t">Photography</h2>
-                <ul class="pics">
-                    <li><button class="pic" type="button" data-cap="Spur-throated Grasshopper">
-                            <img src="images/blog/photo-1.jpg" alt="Photo 1" loading="lazy" onerror="this.remove()" />
-                            <span class="ph">images/blog/<br />photo-1.jpg</span>
-                            <span class="cap">Caption for photo 1</span>
-                        </button></li>
-                    <li><button class="pic" type="button" data-cap="Cruiser Butterfly (male)">
-                            <img src="images/blog/photo-2.jpg" alt="Photo 2" loading="lazy" onerror="this.remove()" />
-                            <span class="ph">images/blog/<br />photo-2.jpg</span>
-                            <span class="cap">Caption for photo 2</span>
-                        </button></li>
-                    <li><button class="pic" type="button" data-cap="Swallowtail butterfly">
-                            <img src="images/blog/photo-3.jpg" alt="Photo 3" loading="lazy" onerror="this.remove()" />
-                            <span class="ph">images/blog/<br />photo-3.jpg</span>
-                            <span class="cap">Caption for photo 3</span>
-                        </button></li>
-                    <li><button class="pic" type="button" data-cap="Leaf-footed bugs">
-                            <img src="images/blog/photo-4.jpg" alt="Photo 4" loading="lazy" onerror="this.remove()" />
-                            <span class="ph">images/blog/<br />photo-4.jpg</span>
-                            <span class="cap">Caption for photo 4</span>
-                        </button></li>
-                </ul>
+                <div class="frame">
+                    <div class="gcard">
+                        <ul class="pics">
+                            <li><button class="pic" type="button" data-cap="Spur-throated Grasshopper">
+                                    <img src="images/blog/photo-1.jpg" alt="Spur-throated Grasshopper" loading="lazy"
+                                        onerror="this.remove()" />
+                                    <span class="ph">images/blog/<br />photo-1.jpg</span>
+                                    <span class="cap">Spur-throated Grasshopper</span>
+                                </button></li>
+                            <li><button class="pic" type="button" data-cap="Cruiser Butterfly (male)">
+                                    <img src="images/blog/photo-2.jpg" alt="Cruiser Butterfly (male)" loading="lazy"
+                                        onerror="this.remove()" />
+                                    <span class="ph">images/blog/<br />photo-2.jpg</span>
+                                    <span class="cap">Cruiser Butterfly (male)</span>
+                                </button></li>
+                            <li><button class="pic" type="button" data-cap="Swallowtail butterfly">
+                                    <img src="images/blog/photo-3.jpg" alt="Swallowtail butterfly" loading="lazy"
+                                        onerror="this.remove()" />
+                                    <span class="ph">images/blog/<br />photo-3.jpg</span>
+                                    <span class="cap">Swallowtail butterfly</span>
+                                </button></li>
+                            <li><button class="pic" type="button" data-cap="Leaf-footed bugs">
+                                    <img src="images/blog/photo-4.jpg" alt="Leaf-footed bugs" loading="lazy"
+                                        onerror="this.remove()" />
+                                    <span class="ph">images/blog/<br />photo-4.jpg</span>
+                                    <span class="cap">Leaf-footed bugs</span>
+                                </button></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -78,7 +86,6 @@
 
     <script src="script.js"></script>
     <script>
-        // click a photo to enlarge; arrows or ← → to browse; Esc or click outside to close
         const lb = document.getElementById("lb");
         const lbImg = lb.querySelector("img");
         const lbCap = lb.querySelector("figcaption");
