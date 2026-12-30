@@ -154,6 +154,46 @@ h3 {
   border-radius: 1.6rem;
   padding: 1.6rem;
   text-align: center;
+  position: relative;
+}
+
+/* small picture that peeks out of the card on hover */
+.peek {
+  position: absolute;
+  right: 2rem;
+  bottom: calc(100% - 0.2rem);
+  width: 4rem;
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.9rem) scale(.7);
+  transform-origin: 50% 100%;
+  transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+  z-index: 2;
+}
+
+@media (hover: hover) {
+
+  .profile:hover .peek,
+  .gh-card:hover .peek-work {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bug,
+  .bug-ant {
+    transition: none;
+    animation: none !important;
+  }
 }
 
 .avatar {
@@ -357,106 +397,9 @@ h3 {
   margin-top: 1.2rem;
 }
 
-.home-foot {
-  margin-top: auto;
-  padding-top: 3rem;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
 .home-main .cta {
   position: static;
   justify-content: flex-end;
-}
-
-/* folder link to the blogs page */
-.folder {
-  flex-direction: row-reverse;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.folder>svg {
-  width: 4rem;
-  height: 3.5rem;
-  overflow: visible;
-}
-
-.folder .back {
-  fill: #151515;
-  stroke: var(--mute);
-  stroke-width: 1.5;
-  transition: stroke 0.3s;
-}
-
-.folder .paper {
-  fill: var(--accent);
-  opacity: 0.9;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.folder .lid {
-  fill: #1c1c1c;
-  stroke: var(--mute);
-  stroke-width: 1.5;
-  transform-box: fill-box;
-  transform-origin: bottom left;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), stroke 0.3s;
-}
-
-.folder:hover .back,
-.folder:focus-visible .back,
-.folder:hover .lid,
-.folder:focus-visible .lid {
-  stroke: var(--accent);
-}
-
-.folder:hover .lid,
-.folder:focus-visible .lid {
-  transform: skewX(-12deg) scaleY(0.9);
-}
-
-.folder:hover .paper,
-.folder:focus-visible .paper {
-  transform: translateY(-9px);
-}
-
-.folder .fl {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font: 500 0.78rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(8px);
-  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.folder .fl .arrow {
-  width: 1rem;
-  height: 1rem;
-}
-
-.folder:hover .fl,
-.folder:focus-visible .fl {
-  opacity: 1;
-  transform: none;
-}
-
-/* touch screens have no hover, so keep the label visible */
-@media (hover: none) {
-  .folder .fl {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .cta {
@@ -593,6 +536,7 @@ h3 {
   padding: 1.3rem 1.4rem 1.2rem;
   min-width: 0;
   align-self: start;
+  position: relative;
 }
 
 .gh-head {
@@ -1175,6 +1119,16 @@ h3 {
   justify-content: space-between;
   gap: .8rem 1rem;
   margin-top: 1.1rem
+}
+
+.proj .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem
+}
+
+.proj .link .gh[fill="none"] {
+  fill: none
 }
 
 .proj .tags {
