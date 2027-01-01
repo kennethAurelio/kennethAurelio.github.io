@@ -114,17 +114,23 @@
               </svg>
               GitHub contributions
             </span>
-            <a class="gh-total" href="https://github.com/kennethAurelio" target="_blank" rel="noopener"><b
-                id="ghTotal">–</b> · past year</a>
+            <div class="gh-right">
+              <a class="gh-total" href="https://github.com/kennethAurelio" target="_blank" rel="noopener"><b
+                  id="ghTotal">–</b></a>
+              <select class="gh-select" id="ghYear" aria-label="Contribution year" disabled>
+                <option>This year</option>
+              </select>
+            </div>
           </div>
           <div class="gh-scroll" id="ghScroll">
             <div class="gh-inner">
               <div class="gh-months" id="ghMonths" aria-hidden="true"></div>
-              <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub contribution graph for the past year">
+              <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub contribution graph for the selected year">
               </div>
             </div>
           </div>
           <div class="gh-foot">
+            <span class="gh-all" id="ghAllWrap" hidden>All time <b id="ghAll">–</b></span>
             <span class="gh-note" id="ghNote"></span>
             <span class="gh-legend" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i
                 class="l3"></i><i class="l4"></i> More</span>
@@ -202,7 +208,8 @@
         <li class="row">
           <span class="k">Tools</span>
           <div>
-            <div class="skills"><span class="skill">Git &amp; GitHub</span><span class="skill">Visual Studio</span><span class="skill">VS Code</span><span class="skill">MySQL Workbench</span>
+            <div class="skills"><span class="skill">Git &amp; GitHub</span><span class="skill">Visual Studio</span><span
+                class="skill">VS Code</span><span class="skill">MySQL Workbench</span>
             </div>
           </div>
         </li>

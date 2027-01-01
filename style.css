@@ -579,6 +579,44 @@ h3 {
   color: var(--ink);
 }
 
+.gh-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.gh-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: 500 0.72rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: #151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%23b9c8ff' stroke-width='1.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.5rem 2.1rem 0.5rem 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.gh-select:hover:not(:disabled),
+.gh-select:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.gh-select:disabled {
+  background-image: none;
+  padding-right: 0.95rem;
+  cursor: default;
+  opacity: 1;
+}
+
+.gh-select option {
+  background: #151515;
+  color: var(--ink);
+}
+
 .gh-scroll {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -658,6 +696,15 @@ h3 {
   margin-top: 0.9rem;
   font: 500 0.7rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color: var(--mute);
+}
+
+.gh-all b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.gh-all[hidden] {
+  display: none;
 }
 
 .gh-legend {
